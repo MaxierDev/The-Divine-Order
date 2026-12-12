@@ -296,6 +296,7 @@ var speedLabel = document.getElementById("speedLabel");
 var bruteTime = document.getElementById("bruteTime"); 
 var bruteCompare = document.getElementById("bruteCompare"); 
 var bruteVerdict = document.getElementById("bruteVerdict"); 
+var bruteScale = document.getElementById("bruteScale"); 
 
 var attackers = [
     {name: "Slow", min: 2, max: 4}, //100 to 100 thousand per second}
@@ -342,40 +343,73 @@ function getTierIndex(x) {
     return attackers.length - 1; 
 }
 
-var number_names = [[1e306, " uncentillion"], [1e303, " centillion"], [1e300, " novenonagintillion"], [1e297, " octononagintillion"], [1e294, " septenonagintillion"], [1e291, " senonagintillion"], [1e288, " quinnonagintillion"], [1e285, " quattuornonagintillion"], [1e282, " trenonagintillion"], [1e279, " duononagintillion"], [1e276, " unnonagintillion"], [1e273, " nonagintillion"], [1e270, " novemoctogintillion"], [1e267, " octooctogintillion"], [1e264, " septemoctogintillion"], [1e261, " sexoctogintillion"], [1e258, " quinoctogintillion"], [1e255, " quattuoroctogintillion"], [1e252, " tresoctogintillion"], [1e249, " duooctogintillion"], [1e246, " unoctogintillion"], [1e243, " octogintillion"], [1e240, " novenseptuagintillion"], 
-    [1e237, " octoseptuagintillion"], [1e234, " septenseptuagintillion"], [1e231, " seseptuagintillion"], [1e228, " quinseptuagintillion"], [1e225, " quattuorseptuagintillion"], [1e222, " treseptuagintillion"], [1e219, " duoseptuagintillion"], [1e216, " unseptuagintillion"], [1e213, " septuagintillion"], [1e210, " novensexagintillion"], [1e207, " octosexagintillion"], [1e204, " septensexagintillion"], [1e201, " sesexagintillion"], [1e198, " quinsexagintillion"], 
-    [1e195, " quattuorsexagintillion"], [1e192, " tresexagintillion"], [1e189, " duosexagintillion"], [1e186, " unsexagintillion"], [1e183, " sexagintillion"], [1e180, " novenquinquagintillion"], [1e177, "octoquinquagintillion"], [1e174, " septenquinquagintillion"], [1e171, " sesquinquagintillion"], [1e168, " quinquinquagintillion"], [1e165, " quattuorquinquagintillion"], [1e162, " tresquinquagintillion"], [1e159, " duoquinquagintillion"], [1e156, " unquinquagintillion"], 
-    [1e153, " quinquagintillion"], [1e150, " novenquadragintillion"], [1e147, " octoquadragintillion"], [1e144, " septenquadragintillion"], [1e141, " sesquadragintillion"], [1e138, " quinquadragintillion"], [1e135, " quattuorquadragintillion"], [1e132, " tresquadragintillion"], [1e129, " duoquadragintillion"], [1e126, " unquadragintillion"], [1e123, " quadragintillion"], 
-    [1e120, " noventrigintillion"], [1e117, " octotrigintillion"], [1e114, " septentrigintillion"], [1e111, " sestrigintillion"], [1e108, " quintrigintillion"], [1e105, " quattuortrigintillion"], [1e102, " trestrigintillion"], [1e100, " googol"], [1e99, " duotrigintillion"], [1e96, " untrigintillion"], 
-    [1e93, " trigintillion"], [1e90, " novemvigintillion"], [1e87, " octovigintillion"], [1e84, " septemvigintillion"], [1e81, " sesvigintillion"], [1e78, " quinvigintillion"], [1e75, " quattuorvigintillion"], [1e72, " tresvigintillion"], [1e69, " duovigintillion"], [1e66, " unvigintillion"], [1e63, " vigintillion"], [1e60, " novendecillion"], [1e57, " octodecillion"], [1e54, " septendecillion"], [1e51, " sedecillion"], [1e48, " quindecillion"], [1e45, " quattuordecillion"], 
-    [1e42, " tredecillion"], [1e39, " duodecillion"], [1e36, " undecillion"], [1e33, " decillion"], [1e30, " nonillion"], [1e27, " octillion"], [1e24, " septillion"], [1e21, " sextillion"], [1e18, " quintillion"], [1e15, " quadrillion"], [1e12, " trillion"], [1e9, " billion"], [1e6, " million"], [1e3, " thousand"]]; 
+// Naming of big numbers 
+// Using short scale, conway-Wechsler system (from and credits to https://kyodaisuu.github.io/illion/)
+// 10^(3n+3) is named after n, we start with 3 for million for illions
+// names are built from parts as it does follow a system 
 
+var small_names = ["", "million", "billion", "trillion", "quadrillion", "quintillion", "sextillion", "septillion", "octillion", "nonillion"]; 
+var unit_prefixes = ["", "un", "duo", "tre", "quattuor", "quin", "se", "septe", "octo", "nove"]; 
 
-function numberName(log10v) {
-    for (var i=0; i < number_names.length; i++) {
-        var e = Math.round(Math.log10(number_names[i][0])); 
-        if (log10v >= e) {
-            var coefficient = Math.pow(10, log10v - e); 
-            if (coefficient >= 1000) return null; 
-            return parseFloat(coefficient.toPrecision(3)) + number_names[i][1]; 
-        }
+//M, N, S, and X are added to prefixes and are checked if they do
+var tens = [["", ""], ["deci", "N"], ["viginti", "MS"], ["triginta", "NS"], ["quadraginta", "NS"], ["quinquaginta", "NS"], ["sexaginta", "N"], ["septuaginta", "N"], ["octoginta", "MX"], ["nonaginta", ""]]; 
+var hundreds = [["", ""], ["centi", "NX"], ["ducenti", "N"], ["trecenti", "NS"], ["quadringenti", "NS"], ["quingenti", "NS"], ["sescenti", "N"], ["septingenti", "N"], ["octingenti", "MX"], ["nongenti", ""]]; 
+
+function small_illions(n) {
+    if (n<10) return small_names[n]; 
+
+    var u = n % 10; 
+    var t = Math.floor(n/10) % 10; 
+    var h = Math.floor(n/100); 
+
+    var marks = (t>0 ? tens[t] : hundreds[h])[1]; //part following prefix
+    var unit = unit_prefixes[u]; 
+    if (u === 3 && /[SX]/.test(marks)) unit += "s"; // tre -> tres
+    if (u === 6) unit += marks.indexOf("S") >= 0 ? "s" : marks.indexOf("X") >= 0 ? "x" : ""; // se -> ses or sex
+    if (u === 7 || u === 9) unit += marks.indexOf("M") >= 0 ? "m" : marks.indexOf("N") >= 0 ? "n" : ""; 
+
+    var word = unit + tens[t][0] + hundreds[h][0]; 
+    return word.slice(0, -1) + "illion";  
+}
+
+function illion_Name(n) {
+    if (n<1000) return small_illions(n); 
+    var groups = []; 
+    while (n>0) { 
+        groups.unshift(n%1000); 
+        n = Math.floor(n/1000); 
     }
-    return null; 
+    var name = ""; 
+    groups.forEach(function (g, i) {
+        var last = i === groups.length - 1; 
+        if (last) name += g === 0 ? "nillion" : small_illions(g); 
+        else name += g === 0 ? "nilli" : small_illions(g).replace(/on$/, ""); 
+
+    }); 
+    return name; 
+}
+
+function numberName(log10v, sig) {
+    var e = Math.floor(log10v); 
+    var base, name; 
+    if (e < 3) return null; 
+    if (e === 100 || e === 101) {
+        base = 100; 
+        name = "googol";
+    } else if (e < 6) {
+        base = 3; 
+        name = "thousand" 
+    } else {
+        var n = Math.floor(e/3) - 1; 
+        base = 3 * n + 3; 
+        name = illion_Name(n); 
+    }
+    var coefficient = Math.pow(10, log10v - base); 
+    return parseFloat(coefficient.toPrecision(sig || 3)) + " " + name; 
 }
 
 function formatRate(x) {
-    var rate = Math.pow(10, x); 
-    var units = number_names; 
-    //For this, we can't go passed uncentillion for this formatting
-    //All of this is short scale, Conway-Wechsler system
-    //credits to https://kyodaisuu.github.io/illion/
-
-    for (var i=0; i < units.length; i++) {
-        if (rate >= units[i][0]) {
-            return parseFloat((rate/units[i][0]).toPrecision(2)) + units[i][1]
-        }
-    }
-    return String(parseFloat(rate.toPrecision(2))); 
+    return numberName(x, 2) || String(parseFloat(Math.pow(10, x).toPrecision(2))); 
 }
 
 function formatDuration(logSec) {
@@ -408,6 +442,42 @@ function compareText(logSec) {
     return text; 
 }
 
+var ICONIC = [
+    {log: 10.93, label: "the number of neurons in a human brain (~86 billion)"},
+    {log: 13.5, label: "approximate number of cells in the human body (~25-37 trillion)"}, 
+    {log: 17.64, label: "approximate age of the universe in seconds (~4.36 * 10^17 s)"},
+    {log: 19.63601, label: "Order of magnitude of the Rubik's Cube permutation"},
+    {log: 23.3, label: "approximate number of stars in the observable universe (~2 * 10^23)"},
+    {log: 23.77975, label: "Avogadro's constant (particles per mole)"}, 
+    {log: 27.85, label: "the number of atoms in a human body (~2 * 10^37)"}, 
+    {log: 53.17, label: "approximate mass of ordinary matter in the observable universe in kg"},
+    {log: 60.91, label: "the number of Planck times since the Big Bang"}, 
+    {log: 67.90665, label: "the number of ways to shuffle a deck of 52 cards"}, 
+    {log: 80, label: "the number of atoms in the observable universe"}, 
+    {log: 100, label: "a googol"}, 
+    {log: 120, label: "the Shannon number, the possible typical games of chess"}, // 40-move games. 
+    {log: 170.31841, label: "the number of legal positions in Go"}, 
+    {log: 184.93, label: "the number of Planck volumes in the observable universe"}, 
+    {log: 500, label: "the string theory landscape, the possible universes"}, 
+    {log: 616.50943, label: "the number of possible RSA-2048 encryption keys (2^2048)"}, 
+    {log: 1280.28057, label: "the 19th Mersenne prime (2^4253-1), first Mersenne prime with over a thousand digits"}, 
+    {log: 1976.88708, label: "the ways to arrange 800 items (800!)"}, 
+    {log: 2567.60464, label: "the ways to arrange 1000 items (1000!)"}, 
+    {log: 4473.40803, label: "the number of possible single pages in Borges Library of Babel"}, 
+    {log: 6001.63502, label: "the 24th Mersenne prime (2^19937 - 1), the period of the Mersenne Twister RNG"}, 
+    {log: 7936.28297, label: "the possible amino acid sequences for a 6,100-residue protein"}, // 20^6100 
+    {log: 10000, label: "a myriad-power googol (10^10000)"},
+]
+
+function scaleText(logCombos) {
+    var best = null; 
+    ICONIC.forEach(function (c) { if (c.log <= logCombos) best = c;}); 
+    if (!best) return ""; 
+    var diff = logCombos - best.log; 
+    return diff < Math.log10(1.5)
+        ? "Possible passwords: about " + best.label + "." : "Possible passwords: about " + formatBig(diff) + " times " + best.label + "."; 
+}
+
 function getVerdict(logSec) {
     if (logSec < Math.log10(86400)) return ["Weak: this attacker would break it within a day.", "bad"]; 
     if (logSec < Math.log10(100 * YEAR)) return ["Risky: within reach of a patient attacker.", "warn"]; 
@@ -416,6 +486,8 @@ function getVerdict(logSec) {
     if (logSec < Math.log10(1e100 * YEAR)) return ["The stars and normal starlight would end.", "good"]; 
     return ["Long after the last black hole has evaporated.", "good"];
 }
+
+
 
 function updateBrute() {
     var x = parseFloat(speedInput.value); 
@@ -437,6 +509,7 @@ function updateBrute() {
 
     bruteTime.textContent = formatDuration(logSec); 
     bruteCompare.textContent = compareText(logSec); 
+    if (bruteScale) bruteScale.textContent = scaleText(getSelectedLength() * Math.log10(pool.total)); 
     bruteVerdict.textContent = verdict[0]; 
     bruteVerdict.className = "bruteVerdict " + verdict[1];
 }
