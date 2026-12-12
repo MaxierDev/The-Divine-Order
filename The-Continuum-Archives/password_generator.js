@@ -33,8 +33,12 @@ var LAYERS = [
         
 ]
 
+var SPACE_RANGES = [
+    [0x20, 0x20], [0xA0, 0xA0], [0x1680, 0x1680], [0x2000, 0x200A], [0x202F, 0x202F], [0x205F, 0x205F], [0x3000, 0x3000]]; 
+
 var layerList = document.getElementById("layerList");
 var layerInfo = document.getElementById("layerInfo"); 
+var noSpaces = document.getElementById("noSpaces"); 
 var output = document.getElementById("password"); 
 var generateBtn = document.getElementById("btn"); 
 var copyBtn = document.getElementById("copyBtn"); 
@@ -58,6 +62,24 @@ function sumRanges(ranges) {
         total += r[1] - r[0] + 1; 
     })
     return total; 
+}
+
+function subtractRanges(ranges, removals) {
+    var out = []; 
+    ranges.forEach(function (r){
+        var pieces = [[r[0], r[1]]]; 
+        removals.forEach(function (x) {
+            var next = []; 
+            pieces.forEach(function (p){
+                if (x[1] < p[0] || x[0] > p[1]) { next.push(p); return;}
+                if (x[0] > p[0]) next.push([p[0], x[0]-1]); 
+                if (x[1] < p[1]) next.push([x[1] + 1, p[1]]); 
+            }); 
+            pieces = next; 
+        }); 
+        out = out.concat(pieces); 
+    }); 
+    return out; 
 }
 
 function keepAssigned(ranges) {
@@ -228,6 +250,10 @@ function updatePool() {
     }); 
 
     pool.ranges = mergeRanges(ranges); 
+    if (noSpaces && noSpaces.checked) {
+        pool.ranges = subtractRanges(pool.ranges, SPACE_RANGES); 
+        notes.push("Spaces removed."); 
+    }
     pool.total = sumRanges(pool.ranges);
 
     generateBtn.disabled = pool.total === 0; 
@@ -435,6 +461,7 @@ function refresh() {
 }
 
 layerList.addEventListener("change", updatePool)
+if (noSpaces) noSpaces.addEventListener("change", updatePool)
 document.querySelector(".options").addEventListener("change", refresh); 
 speedInput.addEventListener("input", updateBrute); 
 generateBtn.addEventListener("click", getPassword); 
