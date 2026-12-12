@@ -43,7 +43,11 @@ var copyTimer = null;
 var CurrentPassword = ""; 
 var layerBoxes = []; 
 var pool = { ranges: [], total: 0}; 
-var assigned = /^[^\p{Cn}\p{Co}\p{Cs}]$/u; 
+var assigned = /^[^\p{Cn}\p{Co}\p{Cs}]$/u; //tells you if something can be used or not? 
+// Cn is unassigned 
+// Co is private use 
+// Cs is surrogates 
+//[] by default means only one character 
 
 var ALL_INDEX = LAYERS.length - 1; 
 
@@ -79,14 +83,14 @@ LAYERS.forEach(function (layer) {
 });
 
 function mergeRanges(ranges) {
-    var sorted = ranges.map(function (r) { return [r[0], r[1]]; }).sort(function (a, b) { return a[0] - b[0]; });
+    var sorted = ranges.map(function (r) { return [r[0], r[1]]; }).sort(function (a, b) { return a[0] - b[0]; }); //makes a copy of each range pair
     var merged = [];
     sorted.forEach(function (r) {
         var last = merged[merged.length -1];
-        if (last && r[0] <= last[1] + 1){
-            last[1] = Math.max(last[1], r[1]); 
+        if (last && r[0] <= last[1] + 1){ //Check if they overlap 
+            last[1] = Math.max(last[1], r[1]); //merge
         } else {
-            merged.push(r);
+            merged.push(r); //keep seperate
         }
     });
     return merged; 
@@ -180,9 +184,6 @@ function copyPassword() {
     }
 }
 
-
-
-
 function getRandomCodepoint() {
     var n = getRandomIndex(pool.total); 
     for (var i = 0; i < pool.ranges.length; i++) {
@@ -231,22 +232,211 @@ function updatePool() {
 
     generateBtn.disabled = pool.total === 0; 
 
-    if (pool.total === 0) {
-        layerInfo.textContent = "Select at least one layer."; 
-        return; 
-    }
-
-    var rangeText = pool.ranges.map(function (r){
+    pool.layerCount = chosen.length; 
+    pool.notes = notes; 
+    pool.rangeText = pool.ranges.map(function (r){
         return r[0] === r[1] ? hex(r[0]) : hex(r[0]) + "\u2013" + hex(r[1]); }).join(", "); 
+    refresh();
+}
 
-    var bits = Math.log2(pool.total).toFixed(2);
+function superscript(n) {
+    var map = {"-": "\u207B", "0": "\u2070", "1": "\u00b9", "2": "\u00B2", "3": "\u00B3", "4": "\u2074", "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079"}
+    return String(n).split("").map(function (c) {return map[c]; }).join("")
+}
 
-    layerInfo.textContent = chosen.length + (chosen.length === 1? " layer" : " layers") + " \u00b7 " + pool.total.toLocaleString() + " possible characters (" + bits + " bits each) \u00B7 " + rangeText + (notes.length ? " \u00B7 " + notes.join(" ") : ""); 
+//mant is short for mantissa, the leading numerical part of a number in scientific notation 
+function formatBig(log10v) {
+    if (log10v < 6) {
+        return formatNumber(Math.pow(10, log10v)); 
+    }
+    var exp = Math.floor(log10v); 
+    var mant = Math.pow(10, log10v - exp); 
+    if (mant.toFixed(2) === "10.00") {mant=1; exp+=1; }
+    return mant.toFixed(2) + " \u00D7 10" + superscript(exp)
+}
+
+function formatNumber(v) {
+    return v < 10 ? parseFloat(v.toFixed(1)).toString() : Math.round(v).toLocaleString();
+}
+
+function withUnit(v, unit) {
+    var s = formatNumber(v); 
+    return s + " " + unit + (s==="1" ? "": "s"); 
+}
+
+var speedInput = document.getElementById("speed"); 
+var tiersRow = document.getElementById("tiers"); 
+var speedLabel = document.getElementById("speedLabel"); 
+var bruteTime = document.getElementById("bruteTime"); 
+var bruteCompare = document.getElementById("bruteCompare"); 
+var bruteVerdict = document.getElementById("bruteVerdict"); 
+
+var attackers = [
+    {name: "Slow", min: 2, max: 4}, //100 to 100 thousand per second}
+    {name: "Casual", min: 4, max: 7}, // 10 thousand to 10 million
+    {name: "Local Standard", min: 7, max: 9}, //10 million to one billion
+    {name: "GPU Powerhouse", min: 9, max: 12}, //1 billion to 1 trillion
+]
+
+var YEAR = 31556952; //Seconds in a year on average because this thing calculates beyond 4 years, 365.2425 days
+var LOG_YEAR = Math.log10(YEAR); 
+var UNIVERSE_YEARS = 1.3787e10; //Age of the universe as specific as possible while being widely accepted
+var LOG_UNIVERSE = Math.log10(UNIVERSE_YEARS * YEAR); 
+
+var MILESTONES = [
+    {sec: 1, label: "one second"}, 
+    {sec: 60, label: "a minute"}, //Ignoring leap seconds and elastic seconds btw
+    {sec: 3600, label: "an hour"}, //Ignoring leap seconds, elastic seconds and leap hours btw
+    {sec: 86400, label: "a day"}, //Ignoring leap seconds, elastic seconds and leap hours btw
+    {sec: YEAR/12, label: "a month"}, //on average
+    {sec: YEAR, label: "a year"}, //on average
+    {sec: 80 * YEAR, label: "an average human lifetime"}, //roughly
+    {sec: 100 * YEAR, label: "a century"},
+    {sec: 5000 * YEAR, label: "all of recorded history"}, //roughly 
+    {sec: 3e5 * YEAR, label: "the age of our species, homo sapien"}, //Again. Roughly 
+    {sec: 6.604e7 * YEAR, label: "the time since the dinosaurs died out"}, //roughly. Again
+    {sec: UNIVERSE_YEARS * YEAR, label: "the age of the universe", universe: true},
+    {sec: 1e14 * YEAR, label: "the time until the end of star formation, red dwarfs, and normal starlight"}, 
+    {sec: 1e100 * YEAR, label: "the time until last evaporation of supermassive black holes"},
+    //We don't know when the universe will end so this is blank
+];
+
+MILESTONES.forEach(function (m) {m.log = Math.log10(m.sec); }); 
+attackers.forEach(function (a) {
+    var span = document.createElement("span"); 
+    span.textContent = a.name; 
+    span.style.flex = String(a.max - a.min); 
+    tiersRow.appendChild(span);
+});
+
+function getTierIndex(x) {
+    for (var i = 0; i < attackers.length; i++) {
+        if (x<attackers[i].max) return i; 
+    }
+    return attackers.length - 1; 
+}
+
+var number_names = [[1e306, " uncentillion"], [1e303, " centillion"], [1e300, " novenonagintillion"], [1e297, " octononagintillion"], [1e294, " septenonagintillion"], [1e291, " senonagintillion"], [1e288, " quinnonagintillion"], [1e285, " quattuornonagintillion"], [1e282, " trenonagintillion"], [1e279, " duononagintillion"], [1e276, " unnonagintillion"], [1e273, " nonagintillion"], [1e270, " novemoctogintillion"], [1e267, " octooctogintillion"], [1e264, " septemoctogintillion"], [1e261, " sexoctogintillion"], [1e258, " quinoctogintillion"], [1e255, " quattuoroctogintillion"], [1e252, " tresoctogintillion"], [1e249, " duooctogintillion"], [1e246, " unoctogintillion"], [1e243, " octogintillion"], [1e240, " novenseptuagintillion"], 
+    [1e237, " octoseptuagintillion"], [1e234, " septenseptuagintillion"], [1e231, " seseptuagintillion"], [1e228, " quinseptuagintillion"], [1e225, " quattuorseptuagintillion"], [1e222, " treseptuagintillion"], [1e219, " duoseptuagintillion"], [1e216, " unseptuagintillion"], [1e213, " septuagintillion"], [1e210, " novensexagintillion"], [1e207, " octosexagintillion"], [1e204, " septensexagintillion"], [1e201, " sesexagintillion"], [1e198, " quinsexagintillion"], 
+    [1e195, " quattuorsexagintillion"], [1e192, " tresexagintillion"], [1e189, " duosexagintillion"], [1e186, " unsexagintillion"], [1e183, " sexagintillion"], [1e180, " novenquinquagintillion"], [1e177, "octoquinquagintillion"], [1e174, " septenquinquagintillion"], [1e171, " sesquinquagintillion"], [1e168, " quinquinquagintillion"], [1e165, " quattuorquinquagintillion"], [1e162, " tresquinquagintillion"], [1e159, " duoquinquagintillion"], [1e156, " unquinquagintillion"], 
+    [1e153, " quinquagintillion"], [1e150, " novenquadragintillion"], [1e147, " octoquadragintillion"], [1e144, " septenquadragintillion"], [1e141, " sesquadragintillion"], [1e138, " quinquadragintillion"], [1e135, " quattuorquadragintillion"], [1e132, " tresquadragintillion"], [1e129, " duoquadragintillion"], [1e126, " unquadragintillion"], [1e123, " quadragintillion"], 
+    [1e120, " noventrigintillion"], [1e117, " octotrigintillion"], [1e114, " septentrigintillion"], [1e111, " sestrigintillion"], [1e108, " quintrigintillion"], [1e105, " quattuortrigintillion"], [1e102, " trestrigintillion"], [1e100, " googol"], [1e99, " duotrigintillion"], [1e96, " untrigintillion"], 
+    [1e93, " trigintillion"], [1e90, " novemvigintillion"], [1e87, " octovigintillion"], [1e84, " septemvigintillion"], [1e81, " sesvigintillion"], [1e78, " quinvigintillion"], [1e75, " quattuorvigintillion"], [1e72, " tresvigintillion"], [1e69, " duovigintillion"], [1e66, " unvigintillion"], [1e63, " vigintillion"], [1e60, " novendecillion"], [1e57, " octodecillion"], [1e54, " septendecillion"], [1e51, " sedecillion"], [1e48, " quindecillion"], [1e45, " quattuordecillion"], 
+    [1e42, " tredecillion"], [1e39, " duodecillion"], [1e36, " undecillion"], [1e33, " decillion"], [1e30, " nonillion"], [1e27, " octillion"], [1e24, " septillion"], [1e21, " sextillion"], [1e18, " quintillion"], [1e15, " quadrillion"], [1e12, " trillion"], [1e9, " billion"], [1e6, " million"], [1e3, " thousand"]]; 
+
+
+function numberName(log10v) {
+    for (var i=0; i < number_names.length; i++) {
+        var e = Math.round(Math.log10(number_names[i][0])); 
+        if (log10v >= e) {
+            var coefficient = Math.pow(10, log10v - e); 
+            if (coefficient >= 1000) return null; 
+            return parseFloat(coefficient.toPrecision(3)) + number_names[i][1]; 
+        }
+    }
+    return null; 
+}
+
+function formatRate(x) {
+    var rate = Math.pow(10, x); 
+    var units = number_names; 
+    //For this, we can't go passed uncentillion for this formatting
+    //All of this is short scale, Conway-Wechsler system
+    //credits to https://kyodaisuu.github.io/illion/
+
+    for (var i=0; i < units.length; i++) {
+        if (rate >= units[i][0]) {
+            return parseFloat((rate/units[i][0]).toPrecision(2)) + units[i][1]
+        }
+    }
+    return String(parseFloat(rate.toPrecision(2))); 
+}
+
+function formatDuration(logSec) {
+    if (logSec<0) return "less than a second"; 
+    if (logSec < LOG_YEAR) {
+        var sec = Math.pow(10, logSec); 
+        if (sec < 60) return withUnit(sec, "second"); 
+        if (sec < 3600) return withUnit(sec / 60, "minute"); 
+        if (sec < 86400) return withUnit (sec / 3600, "hour"); 
+        return withUnit(sec/86400, "day"); 
+    }
+    var logYears = logSec - LOG_YEAR; 
+    if (logYears < 6) return withUnit (Math.pow(10, logYears), "year"); 
+    var text = formatBig(logYears) + " years"; 
+    var name = numberName(logYears); 
+    return name ? text + " (" + name + " years)" : text; 
 
 }
 
+function compareText(logSec) {
+    var best = null; 
+    MILESTONES.forEach(function (m) {if (m.log <= logSec) best=m;}); 
+    if (!best) return "Effectively instant."
+
+    var diff = logSec - best.log; 
+    var text = diff < Math.log10(1.5) ? "That's about " + best.label + "." : "That's about " + formatBig(diff) + " times " + best.label + "."; 
+    if (logSec > LOG_UNIVERSE && !best.universe) {
+        text += " That's about " + formatBig(logSec - LOG_UNIVERSE) + " times the current age of the universe."; 
+    }
+    return text; 
+}
+
+function getVerdict(logSec) {
+    if (logSec < Math.log10(86400)) return ["Weak: this attacker would break it within a day.", "bad"]; 
+    if (logSec < Math.log10(100 * YEAR)) return ["Risky: within reach of a patient attacker.", "warn"]; 
+    if (logSec < LOG_UNIVERSE) return ["Strong: far beyond a human lifetime.", "good"]; 
+    if (logSec < Math.log10(1e14 * YEAR)) return ["Longer than the universe has existed so far.", "good"]; 
+    if (logSec < Math.log10(1e100 * YEAR)) return ["The stars and normal starlight would end.", "good"]; 
+    return ["Long after the last black hole has evaporated.", "good"];
+}
+
+function updateBrute() {
+    var x = parseFloat(speedInput.value); 
+    var tier = getTierIndex(x); 
+    for (var i = 0; i < tiersRow.children.length; i++) {
+        tiersRow.children[i].classList.toggle("active", i === tier); 
+    }
+    speedLabel.textContent = attackers[tier].name + " \u00B7 " + formatRate(x) + " guesses per second"; 
+
+    if (pool.total === 0) {
+        bruteTime.textContent = "\u2014"; 
+        bruteCompare.textContent = ""; 
+        bruteVerdict.textContent = ""; 
+        return; 
+    }
+
+    var logSec = getSelectedLength() * Math.log10(pool.total) - Math.log10(2) - x; 
+    var verdict = getVerdict(logSec); 
+
+    bruteTime.textContent = formatDuration(logSec); 
+    bruteCompare.textContent = compareText(logSec); 
+    bruteVerdict.textContent = verdict[0]; 
+    bruteVerdict.className = "bruteVerdict " + verdict[1];
+}
+function updateInfo() {
+    if (pool.total === 0) {
+        layerInfo.textContent = "Select at least one layer.";
+        return; 
+    }
+    var length = getSelectedLength(); 
+    var bits = Math.log2(pool.total).toFixed(2); 
+    var logCombos = length * Math.log10(pool.total); 
+
+    layerInfo.textContent = pool.layerCount + (pool.layerCount === 1? " layer" : " layers") + 
+        " \u00B7 " + pool.total.toLocaleString() + " possible characters (" + bits + " bits each)" + 
+        " \u00B7 " + length + " characters = " + formatBig(logCombos) + " combinations" + 
+        " \u00B7 " + pool.rangeText + (pool.notes.length ? " \u00B7 " + pool.notes.join(" ") : "");
+
+}
+function refresh() {
+    updateInfo(); 
+    updateBrute();
+}
 
 layerList.addEventListener("change", updatePool)
+document.querySelector(".options").addEventListener("change", refresh); 
+speedInput.addEventListener("input", updateBrute); 
 generateBtn.addEventListener("click", getPassword); 
 copyBtn.addEventListener("click", copyPassword);
 window.addEventListener("resize", autoResize);
