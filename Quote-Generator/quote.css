@@ -1,0 +1,112 @@
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: montserrat; 
+
+}
+
+body {
+    font-family: Arial; 
+    background-color: chocolate; 
+    margin: 0; 
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+}
+
+.container {
+    text-align: center; 
+    width: 550px; 
+    height: 450px; 
+}
+
+.header{
+    text-align: center; 
+    margin-bottom: 50px; 
+}
+
+.header h2{
+    font-weight: 400; 
+    color: #fff; 
+}
+
+.main-content{
+    width: 100%; 
+    min-height: 400px; 
+    padding: 40px; 
+    background-color: #fff; 
+    border-radius: 15px; 
+    box-shadow: 0 25px 31px rgba(0,0,0,0.5)
+}
+
+.text-area{
+    text-align: center; 
+    font-size: 25px; 
+    color: #262626; 
+    line-height: 1.5; 
+}
+
+.main-content .writer{
+    text-transform: uppercase; 
+    letter-spacing: 5px; 
+    color: red; 
+    text-align: center; 
+    margin-top: 20px; 
+    font-size: 25px; 
+}
+
+.main-content .button-area{
+    display: grid; 
+    place-items: center; 
+    margin-top: 20px; 
+    padding: 10px 0; 
+}
+
+.button-area .btn button {
+    background-color: #262626;
+    color: #fff; 
+    border-radius: 5px; 
+    font-size: 16px; 
+    cursor: pointer; 
+    border: none; 
+    outline: none; 
+    padding: 12px 15px; 
+}
+
+.button-area .btn button:active {
+    background-color: darkblue; 
+}
+#quote {
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 20px; 
+    margin: 20px 0; 
+    font-size: 18px; 
+}
+
+#new-quote {
+    background-color: #333;
+    color: #fff;
+    border: none; 
+    border-radius: 5px; 
+    padding: 10px 20px; 
+    font-size: 16px; 
+    cursor: pointer; 
+
+}
+
+.status-msg {
+    margin-top: 12px; 
+    font-size: 14px; 
+    color: #555; 
+    min-height: 20px; 
+}
+
+.quote-counter {
+    margin-top: 10px; 
+    font-size: 14px; 
+    color: #333; 
+}
