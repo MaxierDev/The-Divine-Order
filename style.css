@@ -12,49 +12,28 @@ body {
 
 h1, h2 {
   font-family: Georgia, "Times New Roman", serif; 
+  font-weight: normal; 
+  border-bottom: 1px solid #a2a9b1; 
+  line-height: 1.3; 
 }
 
-p {
-  text-align: left;
-  font: Verdana;
-  font-size: 14px;
-}
+h1 {font-size: 32px; margin-top: 0; }
+h2 { font-size: 24px; margin-top: 28px; }
+h3 { font-size: 17px; padding: 0; }
+h4 { font-size: 15px; padding: 0; }
 
-li {
-  text-align: left;
-  font: Verdana;
-  font-size: 14px;
-}
-
+p, li {font-size: 14px; line-height: 1.6; }
+a:hover {text-decoration: underline; }
 a {
   text-align: left;
   font: Verdana;
   font-size: 14px;  
 }
 
-table {
-    width: 90%;
-    box-shadow: 0 0 20px rgba(0,0,0,0.05);
-    border-collapse: collapse; 
-    width: 90%; 
-    margin: 0 auto; 
-}
-
-table, th, td {
-  border: 1px solid;
-  border-collapse: collapse; 
-}
-
-th {
-    padding: 8px; 
-    text-align: center; 
-}
-
-td {
-    padding: 8px; 
-    text-align: center; 
-    height: 100px; 
-}
+table { width: 100%; margin: 16px 0; font-size: 14px; box-shadow: none; }
+table, th, td {border: 1px solid #a2a9b1; }
+th { background: #cfe9e6; }
+td {height: auto; text-align: left; vertical-align: top; }
 
 img {
     width: 25%; 
@@ -62,10 +41,13 @@ img {
 }
 
 blockquote {
-    display: inline-block; 
-    width: 28%; 
-    font-size: 12px; 
-    position: relative;
+    display: block; 
+    width: auto; 
+    margin: 12px 0; 
+    padding: 4px 16px; 
+    border-left: 4px solid #80D0C7; 
+    font-size: 14px; 
+    font-style: italic; 
 }
 
 .secret-div{
@@ -97,6 +79,22 @@ button:hover
   box-shadow: grey;
 }
 
+.infobox {
+  float: right; 
+  clear: right; 
+  width: 300px; 
+  margin: 0 0 16px 24px; 
+  background: #f8f9fa; 
+  font-size: 13px; 
+}
+
+.infobox caption {
+  background: #80D0C7; 
+  font: bold 18px Georgia, serif; 
+  padding: 8px; 
+}
+
+.info td:first-child {font-weight: bold; width: 38%; }
 
 svg {
 	font-family: "Russo One", sans-serif;
@@ -164,6 +162,11 @@ td img {
   position: relative; 
   cursor: zoom-in; 
   transition: transform 0.25s ease; 
+}
+
+@media (max-width: 700px) {
+  body {padding: 16px; }
+  .info { float: none; width: 100%; margin: 0 0 16px; }
 }
 
 @media (hover: hover) {

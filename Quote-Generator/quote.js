@@ -176,6 +176,9 @@ const quotes = [{
         quote: `"Forgive? They harmed us. We must retaliate!"`, 
         writer: `- Krista`
     }, {
+        quote: `"It’s just as important for a character to be believable as it is for them to be smart."`, 
+        writer: `- Writer`
+    }, {
         quote: `"What do you want, Krista?"`, 
         writer: `- Kristella`
     }
