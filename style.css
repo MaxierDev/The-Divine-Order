@@ -1,8 +1,17 @@
+html { background: #dcefed; }
+
 body {
-    font-family: Verdana, sans-serif; 
-    background: azure; 
-    background-image: linear-gradient(160deg, #ffffff 0%, #80D0C7 100%);
-    background-repeat: no-repeat;
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 24px 32px; 
+    background-image: none; 
+    color: #202122; 
+    line-height: 1.6; 
+    background: #fff; 
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif; 
 }
 
 p {

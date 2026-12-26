@@ -1,14 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600&display=swap"); 
+
+:root {
+    --bg: chocolate; 
+    --bg-deep: #7a360c; 
+    --card: #fffdf9; 
+    --ink: #262626; 
+    --muted: #6b625c; 
+    --accent: #b3141b; 
+}
+
 * {
     margin: 0; 
     padding: 0; 
     box-sizing: border-box; 
-    font-family: montserrat; 
 
 }
 
 body {
-    font-family: Arial; 
-    background-color: chocolate; 
+    min-height: 100vh; 
+    font-family: Montserrat, Arial, sans-serif; 
+    color: var(--ink); 
+    background: radial-gradient(circle at top, var(--bg), var(--bg-deep));
     margin: 0; 
     padding: 20px; 
     display: flex; 
@@ -18,15 +30,22 @@ body {
 }
 
 .container {
-    text-align: center; 
-    width: 550px; 
-    height: 450px; 
+    width: 100%; 
+    max-width: 600px; 
 }
 
 .header{
     text-align: center; 
-    margin-bottom: 50px; 
+    margin-bottom: 28px; 
 }
+
+.header h1 {
+    font-family: "Cormorant Garamond", Georgia, serif; 
+    font-size: clamp(2rem, 7vw, 2.75rem); 
+    font-weight: 600; 
+    color: #fff; 
+}
+
 
 .header h2{
     font-weight: 400; 
@@ -36,33 +55,43 @@ body {
 .main-content{
     width: 100%; 
     min-height: 400px; 
-    padding: 40px; 
+    padding: clamp(24px, 6vw, 48px);
+    display: flex; 
+    flex-direction: column; 
+    text-align: center; 
+    background: var(--card); 
     background-color: #fff; 
-    border-radius: 15px; 
-    box-shadow: 0 25px 31px rgba(0,0,0,0.5)
+    border-radius: 16px; 
+    box-shadow: 0 24px 40px rgba(0,0,0,0.35)
 }
 
 .text-area{
-    text-align: center; 
-    font-size: 25px; 
-    color: #262626; 
-    line-height: 1.5; 
-}
-
-.main-content .writer{
-    text-transform: uppercase; 
-    letter-spacing: 5px; 
-    color: red; 
-    text-align: center; 
-    margin-top: 20px; 
-    font-size: 25px; 
-}
-
-.main-content .button-area{
+    flex: 1; 
     display: grid; 
     place-items: center; 
-    margin-top: 20px; 
-    padding: 10px 0; 
+}
+
+.writer{
+    margin-top: 24px; 
+    font-size: 1rem; 
+    font-weight: 600; 
+    letter-spacing: 0.25em; 
+    text-transform: uppercase; 
+    color: var(--accent);
+}
+
+.text-area .quote {
+    font-family: "Cormorant Garamond", Georgia, serif; 
+    font-size: clamp(1.35rem, 4.5vw, 1.75rem); 
+    font-weight: 500; 
+    font-style: italic; 
+    line-height: 1.4; 
+    text-wrap: balance; 
+    overflow-wrap: break-word; 
+}
+
+.button-area{
+    margin-top: 28px; 
 }
 
 .button-area .btn button {
@@ -99,14 +128,45 @@ body {
 }
 
 .status-msg {
-    margin-top: 12px; 
-    font-size: 14px; 
-    color: #555; 
+    margin-top: 8px; 
+    font-size: 0.875rem; 
+    color: var(--accent); 
     min-height: 20px; 
 }
 
-.quote-counter {
-    margin-top: 10px; 
-    font-size: 14px; 
-    color: #333; 
+.quotes-counter {
+    margin-top: 18px; 
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+#Qbutton {
+    padding: 13px 28px; 
+    font: 600 1rem Monstserrat, Arial, sans-serif; 
+    color: #fff; 
+    background: var(--ink); 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    transition: background-color 0.2s, transform 0.1s; 
+}
+
+#Qbutton:hover {
+    background: var(--bg-deep);
+}
+
+#Qbutton:active {
+    transform: translateY(2px); 
+}
+
+#Qbutton:focus-visible {
+    outline: 3px solid var(--bg); 
+    outline-offset: 3px; 
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    #Qbutton {
+        transition: none; 
+    }
 }
