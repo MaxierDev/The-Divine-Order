@@ -16,9 +16,10 @@ html { background: #dcefed; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
-    max-width: 860px; 
+    max-width: 1200px; 
+    width: 95%; 
     margin: 0 auto; 
-    padding: 24px 32px; 
+    padding: 24px clamp(12px, 3vw, 32px); 
     background-image: none; 
     color: var(--text); 
     line-height: 1.7; 
@@ -26,7 +27,9 @@ body {
     font-size: 15px; 
     background: #fff; 
 }
-
+p {
+  max-width: 80ch; 
+}
 h1, h2, h3, h4 {
   color: #000; 
   line-height: 1.3; 
@@ -319,5 +322,72 @@ td img {
     transform: translateX(-100%); 
   }
   .elements.sidebar {transform: translateX(0); }
+  .search-results {position: static; width: 180px; }
 }
 
+
+@media (min-width: 901px) {
+  .elements { 
+    flex-wrap: nowrap; 
+    align-items: center; 
+    gap: 8px; 
+    padding: 10px 16px; 
+    justify-content: space-between; 
+  }
+  .nav-el { white-space: nowrap; font-size: clamp(13px, 1.3vw, 17px); }
+  .search { 
+    flex: 0 1 220px; 
+    min-width: 0; 
+    max-width: 260px; 
+    margin-left: 0; 
+  }
+  .search input { width: 100%; }
+  .navbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+  }
+}
+
+@media (max-width: 900px) {
+  .burgerDiv {
+    position: sticky; 
+    top: 0; 
+    z-index: 20; 
+    padding: 12px 0 8px; 
+  }
+}
+
+.search { position: relative; font-size: 14px; }
+.search input {
+  width: 180px; 
+  max-width: 100%; 
+  padding: 4px 6px 4px 28px; 
+  font: inherit; 
+  border: 1px solid var(--border);
+  border-radius: 4px; 
+  appearance: none; 
+  -webkit-appearance: none; 
+  font-weight: normal;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5f8a' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 7px center / 16px 16px;
+}
+
+.search-results {
+  position: absolute; 
+  top: 100%; 
+  right: 0; 
+  z-index: 200; 
+  width: 220px; 
+  list-style: none; 
+  background: #fff; 
+  border: 1px solid var(--border); 
+  text-align: left; 
+}
+
+.search-results li {
+  padding: 6px 10px; 
+}
+
+.search-results a {
+  display: block; 
+}
