@@ -122,7 +122,10 @@ const quotes = [{
         quote: `"The gods were never meant to be identical. They were meant to coexist."`, 
         writer: `- Alel`
     }, {
-        quote: `"There is no god except me."`, 
+        quote: `"There must be no other god except me."`, 
+        writer: `- Aman`
+    }, {
+        quote: `"There is no god other except me."`, 
         writer: `- Aman`
     }, {
         quote: `"Mercy without discernment is negligence. Justice without mercy is cruelty. I practise neither."`, 
@@ -134,7 +137,7 @@ const quotes = [{
         quote: `"The innocent have nothing to fear from justice. The guilty have everything to fear from its existence and the innocent have everything to fear from its absence."`, 
         writer: `- Aman`
     }, {
-        quote: `"You call me paranoid because have never had to maintain the entirety of an existence!"`, 
+        quote: `"You call me paranoid because you have never had to maintain the entirety of an existence!"`, 
         writer: `- Aman`
     }, {
         quote: `"You created our newest enemy and expect your enemies to help you?"`, 
@@ -174,6 +177,12 @@ const quotes = [{
         writer: `- Krista`
     }, {
         quote: `"Forgive? They harmed us. We must retaliate!"`, 
+        writer: `- Krista`
+    }, {
+        quote: `"There is no other god except me."`, 
+        writer: `- Krista`
+    }, {
+        quote: `"There must be no other god except me."`, 
         writer: `- Krista`
     }, {
         quote: `"It’s just as important for a character to be believable as it is for them to be smart."`, 

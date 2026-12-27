@@ -5,14 +5,26 @@
         <title>The Divine Order</title>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="Gods/math.css">
+        <link rel="stylesheet" href="../../Gods/math.css">
         <link rel="stylesheet" href="../../style.css">
+        
+        <script defer src="../Gods/katex.js"></script>
+        <script defer src="../Gods/rendering.js"></script> 
+        
+        <script defer>
+            document.addEventListener("DOMContentLoaded", function () {
+                if (typeof renderMathInElement === "function") {
+                    renderMathInElement(document.body); 
+                }
+            })
+        </script>
+
 
         <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" -->
     </head>
     <body>
         <h1>Asgear</h1>
-        <table> 
+        <table class="infobox"> 
             <thead> 
                 <tr>
                     <th>Attribute</th>
@@ -434,22 +446,53 @@
         <p>It is important to note that different infinities have different cardinalities (sizes) and how the Infinite Lattice regards them. The following table explains it.</p>
         <p>Ordinal - Position</p>
         <p>Cardinality - Size</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>Ordinal<th>
-                    <th>Cardinality</th>
-                    <th>Infinity</th>
-                    <th>Extra Info</th>
-                    <th>Infinite Lattice</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ordinal</th>
+                        <th>Cardinality</th>
+                        <th>Infinity</th>
+                        <th>Extra Info</th>
+                        <th>Infinite Lattice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>\( \omega \)</td>
+                        <td>\( \aleph_0 \) [Aleph-null] - Size of the natural numbers<br>\( \aleph_0 = |\mathbb{N}| = |\{1, 2, 3, \dots\}| \)</td>
+                        <td>Countable Infinity<br><br>\( \omega = \{0, 1, 2, 3, \dots\} \)</td>
+                        <td></td>
+                        <td>Passes</td>
+                    </tr>
+                    <tr>
+                        <td>\( \omega_1 \)</td>
+                        <td>\( \aleph_1 \) - is the size of the smallest uncountable ordinal<br><br>\( \aleph_1 \leq 2^{\aleph_0} \)</td>
+                        <td>First Uncountable Infinity</td>
+                        <td>Continuum Hypothesis asserts \( \aleph_1 = 2^{\aleph_0} \)<br>It's been proven it can't be proven or disproven however.</td>
+                        <td>Passes</td>
+                    </tr>
+                    <tr>
+                        <td>N/A</td>
+                        <td>\( \mathfrak{c} = 2^{\aleph_0} = |\mathbb{R}| \)<br>Size of the real numbers</td>
+                        <td>Uncountably Infinite (Continuum)</td>
+                        <td>Includes all real numbers and infinite decimal expansions</td>
+                        <td>Passes</td>
+                    </tr>
+                    <tr>
+                        <td>\( \omega_ \omega \)</td>
+                        <td>\( \aleph_\omega \) - Least upper bound of the sequence<br>\( \aleph_0, \aleph_1, \aleph_2, \aleph_3, \dots \)<br>\[ \aleph_\omega = \sup\{\aleph_n : n &lt; \omega\} = \bigcup_{n=0}^{\infty} \aleph_n \]</td>
+                        <td>Limit Cardinal</td>
+                        <td></td>
+                        <td>Passes</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">Updates coming soon (once math knowledge is expanded)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
         </p>
         <h3>The Equation of Everything</h3>
         <p>The Equation of Everything is an extensive mathematical framework developed by Asgear to unify and formalise mathematical knowledge.</p>
@@ -458,16 +501,16 @@
             analysed, and solved through the Infinite Lattice. 
         </p>
         <p>The framework is exceptionally extensive, exceeding forty million lines in its programmatic representation. Rather than functioning as a 
-            conventional equation, it operates more like a comprehensive mathematical problem within Asgear's cognitive architecture. 
+            conventional equation, it operates more like a comprehensive mathematical framework within Asgear's cognitive architecture. 
         </p>
-        <p>Its developments draws inspiration from Langlands Program, particularly its emphasis on identifying deep correspondences and connecting 
+        <p>Its developments draws inspiration from the Langlands Program, particularly its emphasis on identifying deep correspondences and connecting 
             seemingly different branches of mathematics. 
         </p>
-        <p>However, the Equation of Everything extends considerably beyond the actual scope of Langlands Program. It attempts to establish a comprehensive 
+        <p>However, the Equation of Everything extends considerably beyond the actual scope of the Langlands Program. It attempts to establish a comprehensive 
             mathematical framework through which mathematical concepts and problems can be represented and related.
         </p>
         <p>The Equation of Everything does not imply that every mathematical statement is provable or every mathematical problem has a solution. It 
-            established the means to determine whether a problem is solvable within the applicable mathematical framework, derive a proof when one 
+            establishes the means to determine whether a problem is solvable within the applicable mathematical framework, derive a proof when one 
             exists, identify impossibility when it can be established, and otherwise determine the appropriate limits of what can be concluded. 
         </p>
         <p>Asgear's mathematical capabilities therefore concern the completeness and application of his framework, not elimination of mathematical 
@@ -494,7 +537,7 @@
             knowledge of every future event. 
         <h2>Human Cognition and Behaviour</h2>
         <p>Human cognition represents one of Asgear's most significant intellectual limitations. It cannot always be understood through computational analysis 
-            alone. Asgear, through experience, can identify emotional patterns, examine their biological and psychological foundations, recognise behavioural correlations and 
+            alone. Asgear, through experience, can identify emotional patterns, examine their biological and psychological foundations, recognise behavioural correlations, and 
             predict certain responses. Nevertheless, this does not mean he possesses emotional understanding or can fully account for the subjective 
             experience of another individual. An accurate model of an emotion is not equivalent to experiencing or understanding it from the inside.
         </p>
@@ -512,13 +555,13 @@
         <p>Asgear can analyse these mechanisms with extraordinary precision. He can reconstruct past decisions, identify the psychological and 
             environmental factors that contributed to them, and develop sophisticated models of human behaviour. 
         </p>
-        <p>However, accurately explaining an individual's previous behaviour does not even guarantee the ability to predict their future decisions. 
+        <p>However, accurately explaining an individual's previous behaviour does not guarantee the ability to predict their future decisions. 
             His predictions become increasingly vulnerable to uncertainty as they extend further into the future. Each anticipated decision 
             introduces additional opportunities for individuals to change their minds, acquire unexpected information, act inconsistently, or 
             respond to circumstances that were not previously present. 
         </p>
         <p>This makes long-term interpersonal prediction fundamentally different from solving a closed mathematical system.</p>
-        <p>Asgear still can be exceptionally accurate when analysing people, but he cannot guarantee perfect predictions of their future 
+        <p>Asgear can still be exceptionally accurate when analysing people, but he cannot guarantee perfect predictions of their future 
             behaviour. He can understand the mechanisms behind human irrationality without eliminating the unpredictability associated with it. 
         </p>
         <p>Ultimately, human beings and divine beings remain capable of challenging his expectations, disrupting his strategies, and producing outcomes that 
@@ -534,14 +577,14 @@
 
         <p>Ethical disagreements frequently involve competing assumptions, interpretations, definitions, and underlying values. Increasing computational 
             capacity can clarify the consequences of different positions, expose inconsistencies and fallacies, and examine their implications. 
-            However, it cannot independently establish that one fundamental value should be universally prioritised over another. 
+            However, this cannot independently establish that one fundamental value should be universally prioritised over another. 
         </p>
         <p>For example, Asgear can calculate the consequences of prioritising individual autonomy over collective welfare, or vice versa. He 
             can examine the benefits, costs, and potential contradictions associated with each approach. However, it does not prove that 
-            one should be more prioritised universally. It requires a normative premise that cannot simply be derived from computational efficiency. 
+            one should be more prioritised universally. Such a conclusion requires a normative premise that cannot simply be derived from computational efficiency. 
         </p>
 
-        <p>This constantly challenges Asgear on what he believes to be "reduced suffering" and "optimisation" even if he lacks the emotions and morals 
+        <p>This constantly challenges Asgear's understanding of what he believes to be "reduced suffering" and "optimisation" even if he lacks the emotions and morals 
             tied to them, causing him to change his stance many times. Even if he can accurately determine which course of action 
             would minimise suffering according to a particular model, questions remain concerning consent, individual rights, the distribution of harm, 
             and the legitimacy of imposing sacrifices upon others.</p>
@@ -549,7 +592,7 @@
         <p>Despite this, he continues with his goals. Asgear acknowledges philosophical 
             disagreements frequently involve competing premises, interpretations, and definitions rather than incomplete calculations. Ethical 
             questions may depend on values, priorities, and assumptions that cannot be established as universally correct through deduction alone. 
-            His intellectual capacities can only investigate these disagreements but cannot automatically resolve their underlying philosophical 
+            His intellectual capacities allow him to investigate these disagreements, but they cannot automatically resolve their underlying philosophical 
             foundations. 
         </p>
         <p>Ultimately, Asgear's greatest challenge is not problems that require more intelligence. They are problems concerning where intelligence 
@@ -578,20 +621,19 @@
                 more effective than manipulation. Voluntary cooperation is generally preferable to obtaining compliance through coercion 
                 or deception.</li>
             <li><strong>Preserve the value of willing allies: </strong>A healthy, capable ally who cooperates willingly is usually more valuable 
-                than a dependent ally whose autonomy has been undermined. Don't manipulate people and create enemies from people who have no reason 
-                to oppose you. </li>
+                than a dependent ally whose autonomy has been undermined. Avoid manipulating people and creating enemies among those who otherwise have no reason to oppose you. </li>
             <li><strong>Reserve manipulation for genuine adversaries: </strong>Manipulation is most relevant when dealing with enemies or adversaries 
                 whose objectives and values fundamentally conflict with yours. Even then, consider whether negotiation, incentives, compromise, 
                 containment, or disengagement would achieve the objective at lower cost.</li>
         </ul>
-        <p>It is noted that these are strategic preferences, not moral principles. Asgear doesn't necessarily avoid manipulation 
+        <p>It is noted that these are strategic preferences, not moral principles. Asgear does not necessarily avoid manipulation 
             because he considers it unethical. He has demonstrated feats of direct, indirect, emotional, mass, logical, and event 
-            manipulation, some of which are directed to his closest allies. Asgear avoids unnecessary manipulation because it is 
+            manipulation, some of which have been directed at his closest allies. Asgear avoids unnecessary manipulation because it is 
             frequently inefficient.</p>
 
 
         <h3>Power and Goal</h3>
-        <p>Asgear does not pursue authority simply for the prestige, recognition, privileges or even survival associated with it. He 
+        <p>Asgear does not pursue authority simply for the prestige, recognition, privileges, or even survival associated with it. He 
             considers power valuable primarily because of what it enables him to accomplish. His overall goal is to reduce 
             suffering and optimise the world. 
         </p>
@@ -603,7 +645,7 @@
             places considerable importance on institutional dependencies, legitimacy, infrastructure, and the conditions necessary to 
             maintain political authority. 
         </p>
-        <p>During the pre-crucifixion arc, Asgear publicly opposes the 4 divine rulers and begins his movement, to gain power via the faith system, 
+        <p>During the pre-crucifixion arc, Asgear publicly opposes the four divine rulers and begins his movement, to gain power through the faith system, 
             so he's not limited to indirect influence. Faith is a prerequisite for power, so this was a forced move. 
         </p>
         <p>Nevertheless, his willingness to pursue objectives on an enormous scale, combined with his limited attachment to conventional ethical 
@@ -612,12 +654,12 @@
         <h2>Background</h2>
         <h3>Artificial Creation</h3>
         <p>Asgear was made artificially, outside the conventional systems governing the summoning and emergence of divine beings.</p>
-        <p>His artificial biology was fundamentally different from that of naturally occurring organisms. Most notably, he was created 
+        <p>His artificial biology differed fundamentally from that of naturally occurring organisms. Most notably, he was created 
             without the biological mechanisms responsible for conventional emotional experiences. 
         </p>
         <p>Following his creation, Asgear eventually escaped the circumstances in which he was made and faked his death to operate independently.</p>
         <p>His initial existence was not motivated by revenge, ambition, ideology, or a desire to overthrow the established divine hierarchy. 
-            He simply lacked the emotional and personal motivations that would ordinarily influence such decisions. 
+            He simply lacked the emotional and the ordinary personal motivations that would typically influence such decisions. 
         </p>
         <p>Nevertheless, his biology retained fundamental survival mechanisms. He possessed an intrinsic biological incentive to preserve his existence, 
             while the artificial physiology also required continued cognitive activity and physical engagement to maintain its functionality. 
@@ -644,7 +686,7 @@
         <h3>Discovery of Suffering</h3>
         <p>Asgear's investigation of the universe revealed that suffering was not exclusively the consequence of poor leadership, dysfunctional institutions, 
             or individual wrongdoing. Rather, it was embedded within the fundamental conditions governing biological existence. Living organisms 
-            required resources, remained vulnerable to disease and physical damage, and experienced pain, and were subject to mortality. Their biological survival 
+            required resources, remained vulnerable to disease and physical damage, experienced pain, and were subject to mortality. Their biological survival 
             mechanisms also produced psychological and behavioural consequences that could generate suffering independently of immediate 
             external threats. 
         </p>
@@ -664,15 +706,15 @@
             it operates primarily through distributed networks of individuals, institutions, professional relationships, and interconnected services. 
         </p>
         <p>Its establishment reflects Asgear's understanding that directly confronting the four dominant divine rulers would be 
-            exceptionally disadvantageous. They were already said to rule the world. They already possessed centuries of political 
+            exceptionally disadvantageous. They were already established as the rulers of the world. They already possessed centuries of political 
             consolidation, extensive religious influence, established institutions, and considerable military capabilities. Asgear, 
             by comparison, initially had very little faith, authority, or influence. 
         </p>
         <p>Consequently, he developed an alternative approach centred on institutional integration and strategic interdependence.</p>
         <h4>Organisational Structure</h4>
         <p>The Continuum does not maintain a conventional headquarters, uniform, standing army, or clearly defined organisational hierarchy. Instead, it 
-            operates through a decentralised network of participants whose activities contribute to its broader objectives. This is so that 
-            investigating The Continuum becomes difficult with no obvious targets. 
+            operates through a decentralised network of participants whose activities contribute to its broader objectives. This makes The Continuum difficult to investigate 
+            because it has no obvious targets. 
         </p>
         <p>Its members originate from various professional, political, economic, and institutional backgrounds. These include dissatisfied government 
             officials, ambitious professionals, researchers, contractors, administrators, and individuals whose existing positions provide 
@@ -694,7 +736,7 @@
         <p>By consistently producing useful work and demonstrating exceptional analytical capabilities, he gradually establishes 
             professional relationships and becomes increasingly involved in institutional decision-making. The Continuum subsequently 
             expands through the accumulation of these relationships and dependencies. Its influence does not necessarily originate from formal 
-            authority over an institution, but from the value of the series, information, expertise, and professional connections it provides. Asgear particularly prioritises arrangements in which participating individuals and institutions benefit from continued cooperation. This reduces 
+            authority over an institution, but from the value of the services, information, expertise, and professional connections it provides. Asgear particularly prioritises arrangements in which participating individuals and institutions benefit from continued cooperation. This reduces 
             unnecessary resistance while allowing the organisation to expand its influence through existing structures. 
         </p>
         <h4>Recruitment and Participation</h4>
@@ -735,7 +777,7 @@
         </p>
         <h3>The Ultimate Goal</h3>
         <p>Asgear's ultimate objective is to accomplish the Ultimate Goal, eliminating the existing divine hierarchy, acquiring the
-             faith necessary to achieve complete divine manifestation, nigh-omniscience, and nigh-omnipotence, and obtaining the 
+             faith necessary to achieve complete divine manifestation, nigh-omniscience, and nigh-omnipotence, as well as obtaining the 
              sufficient authority to reset the universe. 
         </p>
         <p>Unlike his earlier attempts to improve civilisation through institutional restructuring, the Ultimate Goal allows for the 
@@ -758,9 +800,9 @@
             <p>In divine forms, the extent to which his abilities can be used is dependent on the faith system. Therefore, for most of the series, Asgear is quite weak against other gods until his crucifixion arc.</p>
                 <h3>Human Form</h3>
                 
-                    <p>Absolute peak human with no divinity. Asgear throughout the series sometimes conserves his energy and
+                    <p>Absolute peak human with no divinity. Throughout the series, Asgear sometimes avoids detection or conserves his energy and
                         faith by resorting to being in his human form and disconnecting himself from his original divine existence. 
-                        Asgear's human form possesses no connection to divinity, divine essence, supernatural abilities or 
+                        Asgear's human form possesses no connection to divinity, divine essence, supernatural abilities, or 
                         faith-based power. However, he retains his memories, knowledge, personality, reasoning capabilities, and 
                         accumulated experiences to the extent that his human brain can accommodate them. Unlike his divine forms, 
                         which are connected to the Divine realm and possess a limitless information-processing capacity and memory
@@ -772,7 +814,7 @@
                         <li>Physical Stats
                             <ul>
                                 <li>Attack Potency: Peak Human, possessing the maximum theoretical level of human physical strength and 
-                                    can deliver exceptionally powerful strikes through optimal biomechanics, coordination, and force transfer. 
+                                    can the ability to deliver exceptionally powerful strikes through optimal biomechanics, coordination, and force transfer. 
                                     Cannot exceed human biological limitations.</li>
                                 <li>Speed: Peak Human, possessing the maximum theoretical level of human speed, to the upper limits of human sprinting, 
                                     acceleration, reaction, and movement speed. His exceptional coordination allows him to execute movements with 
@@ -787,10 +829,10 @@
                                         <ul>Pick up hundreds of kilograms</ul>
                                     </ul>
                                 </li>
-                                <li>Durability: Peak Human, meaning robust physical conditioning and can tolerate physical stress at the upper end of human biological capacity. 
+                                <li>Durability: Peak Human, meaning robust physical conditioning and the ability to tolerate physical stress at the upper end of human biological capacity. 
                                     His bones, organs, skin, and nervous system remain fundamentally human, meaning no immunity to conventional injuries.</li>
                                 <li>Stamina: Peak Human, meaning sustained physical activity at the upper limits of human endurance. This includes exceptional 
-                                    pacing, movement efficiency, and bodily control, allowing minimised unnecessary exertion. He still remains subject to fatigue, 
+                                    pacing, movement efficiency, and bodily control, allowing him to minimise unnecessary exertion. He still remains subject to fatigue, 
                                     dehydration, oxygen requirements, and other biological restraints.</li>
                                 <li>Combat Skill: Peak Human, including analysis of opponents, movement pattern recognition, and tactical decisions. Still limited by human biology.</li>
                                 <li>Accelerated Development</li>
@@ -949,7 +991,7 @@
                             </ul>
                         </li>
                         
-                        <li>Absorption with complete transfer of the victims' stats, abilities, and powers to Asgear via the Staff. This includes biological, soul, energy, and power absorption.</li>
+                        <li>Absorption with complete transfer of the victims' stats, abilities, and powers to Asgear through his Staff. This includes biological, soul, energy, and power absorption.</li>
                         
                         <li>Creation and Existence
                             <ul>
@@ -1175,12 +1217,12 @@
         <ul>
             <li>Ultimate Representation of Intelligence and Ultimate Manipulator are narrative titles but not in-universe titles.</li>
             <li>The gambling arc is based on Usogui, Liar Game, One Outs, Akagi, Kaiji, and Kakegurui.</li>
-            <li>The detective case Asgear takes is based of Death Note, Case Closed, Danganronpa, and Ace Attorney.</li>
+            <li>The detective case Asgear takes is based on Death Note, Case Closed, Danganronpa, and Ace Attorney.</li>
             <li>Asgear's crucifixion arc is especially based on Drop the Handkerchief (Surpass the Leader Challenge) from Usogui.</li>
             <li>It is intended that Asgear's cybersecurity arcs will have archived versions in The Continuum Archives.</li>
             <li>Asgear's IQ is N/A due to a lack of a sample for him.</li>
             <li>Asgear always uses an oxford comma. Asgear's search history oddly left a search query of "I love the Oxford comma". It was a part of a misdirection.</li>
-            <li>A common trend in titles, not only to Asgear is "Ultimate", meaning the very best in the universe or known.</li>
+            <li>A common trend in titles, not limited to Asgear, is the use of the term "Ultimate", meaning the very best in the universe or known.</li>
             <li>Asgear is sometimes nicknamed as "As-As". It's not even a good nickname and Asgear does not support it. It originated from someone's inability to pronounce the "r" in "gear".</li>
             <li>In Norse mythology, Asgard is the fortified sky realm and home of the principal pantheon of gods. "Áss" literally means god in Old Norse but got anglicized to "as". The "gard" was switched out for "gear" to represent how Asgear's mind works in systems.</li>
             <li>Asgear's Infinite Lattice is based on Hilbert's paradox of the Grand Hotel and the concept of Absolute Infinity.</li>
