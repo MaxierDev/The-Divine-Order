@@ -211,16 +211,6 @@ iframe {
   margin: auto;
 }
 
-footer {
-  background-color: #0093E9;
-  background-image: linear-gradient(160deg, #DAF6EEff 0%, #037990ff 100%);
-  background-repeat: no-repeat;
-  margin: auto;
-  border: 3px solid #000000;
-  padding: 10px;
-  text-align: left;
-}
-
 form {
   padding: 20px;
 }
@@ -664,4 +654,20 @@ html, body {
 .password-links a:hover, .password-links a:focus-visible {
   transform: translateY(-3px); 
   box-shadow: 0 0 14px #80D0C7;
+}
+
+footer {
+  clear: both; 
+  margin-top: 48px; 
+  padding: 24px 16px 8px; 
+  text-align: center; 
+  border-top: 4px solid var(--teal); 
+}
+
+footer p {
+  font-size: 12px; 
+  margin: 0; 
+}
+footer .motto {
+  font: italic 18px Georgia, serif; /* If a slogan comes */
 }
