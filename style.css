@@ -16,16 +16,16 @@ html { background: #dcefed; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body {
-    max-width: 1200px; 
-    width: 95%; 
-    margin: 0 auto; 
-    padding: 24px clamp(12px, 3vw, 32px); 
-    background-image: none; 
-    color: var(--text); 
-    line-height: 1.7; 
-    font-family: Verdana, Geneva, sans-serif; 
-    font-size: 15px; 
-    background: #fff; 
+  max-width: 1200px; 
+  width: 95%; 
+  margin: 0 auto; 
+  padding: 24px clamp(12px, 3vw, 32px); 
+  background-image: none; 
+  color: var(--text); 
+  line-height: 1.7; 
+  font-family: Verdana, Geneva, sans-serif; 
+  font-size: 15px; 
+  background: #fff; 
 }
 
 h1, h2, h3, h4 {
@@ -40,7 +40,11 @@ h1, h2 {
 }
 
 h1 {font-size: clamp(40px, 9vw, 70px); margin-top: 0; }
-h2 { font-size: clamp(26px, 5vw, 35px); margin-top: 2em; }
+h2 { 
+  font-size: clamp(26px, 5vw, 35px); 
+  margin-top: 2em; 
+  display: flow-root; 
+}
 h3 { font-size: 20px; padding: 1.6em; }
 h4 { font-size: 16px; padding: 1.4em; }
 
@@ -573,7 +577,7 @@ html, body {
 
 .cards {
   display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
   gap: 16px; 
   margin-top: 16px; 
 }
@@ -671,3 +675,11 @@ footer p {
 footer .motto {
   font: italic 18px Georgia, serif; /* If a slogan comes */
 }
+
+body:has(> .cards) {
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+body:has(> .cards) > footer { margin-top: auto; }

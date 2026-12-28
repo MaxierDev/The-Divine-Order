@@ -190,6 +190,10 @@ const quotes = [{
     }, {
         quote: `"What do you want, Krista?"`, 
         writer: `- Kristella`
+    }, {
+        quote: `"We think of humans 100 years ago as immoral… what would humans 100 years from now think of us?"`,
+        writer: `- Asgear`
+
     }
 ]
 
