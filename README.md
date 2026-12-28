@@ -31,5 +31,5 @@ python -m http.server 8000
 
 Then open <http://localhost:8000/index.html>. Opening the files directly works when showing individual pages, however some features like hover previews require a server that can be local. 
 
-## Shipment
+## Demo
 It's on this link <https://maxierdev.github.io/The-Divine-Order/index.html>.
