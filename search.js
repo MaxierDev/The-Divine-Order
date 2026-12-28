@@ -1,7 +1,7 @@
 (() => {
     const pages = [
         // [title, path, keywords]
-        ['Home', 'home.html', 'faith power'], 
+        ['Home', 'index.html', 'faith power'], 
         ['Characters', 'characters.html'],
         ['Nations', 'nations.html'], 
         ['Inspiration', 'inspiration.html', ''], 

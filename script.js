@@ -55,7 +55,7 @@ window.addEventListener('keyup', keysDetector);
 
 // Current page highlight
 (() => {
-    const clean = path => path.replace(/\/$/, '/home.html'); //Trailing / is home
+    const clean = path => path.replace(/\/$/, '/index.html'); //Trailing / is home
     let here = clean(location.pathname);
 
     if (here.includes('/Gods/')) here = here.replace(/Gods\/[^/]*$/, 'characters.html');

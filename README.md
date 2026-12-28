@@ -29,4 +29,4 @@ Start the project from its root folder
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/home.html>. Opening the files directly works when showing individual pages, however some features like hover previews require a server that can be local. 
+Then open <http://localhost:8000/index.html>. Opening the files directly works when showing individual pages, however some features like hover previews require a server that can be local. 
