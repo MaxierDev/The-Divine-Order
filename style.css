@@ -549,6 +549,12 @@ html[data-theme="dark"] { background: #0f1516; }
 [data-theme="dark"] .main-content {background: #20272b;}
 [data-theme="dark"] .writer { background: transparent; color: #9fe0d8}
 [data-theme="dark"] ::selection {background: var(--teal); color: #fff; }
+[data-theme="dark"] .theme-toggle:hover, [data-theme="dark"] .theme-toggle:focus-visible {
+  background: #2f8f87; 
+  color: #fff; 
+}
+
+
 .to-top {
   background: var(--teal); 
   color: var(--text); 
@@ -683,3 +689,9 @@ body:has(> .cards) {
 }
 
 body:has(> .cards) > footer { margin-top: auto; }
+
+.theme-toggle:hover, .theme-toggle:focus-visible {
+  background: var(--teal); 
+  color: var(--text); 
+}
+
