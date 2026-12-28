@@ -66,6 +66,17 @@ Asgear's Page (Very Long with Navigation on the Left)
 Krista's Page
 <img width="1280" height="711" alt="Screenshot 2026-12-28 at 23 15 30" src="https://github.com/user-attachments/assets/34159c45-99a3-4463-9ccb-321dd8f501d1" />
 
+Search 
+<img width="333" height="420" alt="Screenshot 2026-12-28 at 23 16 25" src="https://github.com/user-attachments/assets/5413f12f-d8e8-467e-b17a-24acd5850bd2" />
+
+Preview Feature 
+<img width="538" height="476" alt="Screenshot 2026-12-28 at 23 18 49" src="https://github.com/user-attachments/assets/bc2094ad-3d59-437f-a045-96997859a7a3" />
+
+Page of Contents that Follows You!
+<img width="255" height="641" alt="Screenshot 2026-12-28 at 23 23 24" src="https://github.com/user-attachments/assets/be31ea27-13db-4f8f-89fe-406832e8a9ed" />
+
+
+
 
 
 
