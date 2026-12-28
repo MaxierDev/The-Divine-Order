@@ -87,8 +87,17 @@
     input.addEventListener('focus', search); 
 
     item.addEventListener('keydown', e => {
+        const links = [...results.querySelectorAll('a')]; 
+        let index = links.findIndex(a => a.classList.contains('active')); 
+        if ((e.key === 'ArrowDown'||e.key === 'ArrowUp') && links.length) {
+            e.preventDefault(); 
+            const step = e.key === 'ArrowDown' ? 1 : -1; 
+            index = index < 0 && step < 0 ? links.length - 1 : (index + step + links.length) % links.length; 
+            links.forEach((a, i) => a.classList.toggle('active', i === index)); 
+        }
+
         if (e.key === 'Enter' && e.target === input) {
-            results.querySelector('a')?.click(); 
+            (links[index]||links[0])?.click(); 
         }
         if (e.key === 'Escape') results.hidden = true; 
     }); 
