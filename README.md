@@ -75,6 +75,9 @@ Preview Feature
 Page of Contents that Follows You!
 <img width="255" height="641" alt="Screenshot 2026-12-28 at 23 23 24" src="https://github.com/user-attachments/assets/be31ea27-13db-4f8f-89fe-406832e8a9ed" />
 
+## AI Declaration 
+AI was used for debugging and specifically as assistance and inspiration for complex components such as the previews, content boxes that follow, math imports for infinites, difficult JavaScript for the search bar, password generator unicode standard split, and some CSS. AI was also used for some complex lore research (like study of peak biological human or infinities in mathematics).
+
 
 
 
